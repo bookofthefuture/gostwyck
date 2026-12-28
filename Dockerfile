@@ -1,13 +1,8 @@
-FROM nginx:alpine
+FROM nginx:1.30-alpine
 
-# Copy the static website files to nginx's default directory
-COPY . /usr/share/nginx/html/
+# Only the site itself: the folder also holds notes, settings and Git history.
+COPY index.html gt.html spyder.html true-story.html styles.css /usr/share/nginx/html/
+COPY assets /usr/share/nginx/html/assets
+COPY archive /usr/share/nginx/html/archive
 
-# Copy a custom nginx configuration if needed
-# COPY nginx.conf /etc/nginx/nginx.conf
-
-# Expose port 80
 EXPOSE 80
-
-# Start nginx
-CMD ["nginx", "-g", "daemon off;"]
